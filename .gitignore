@@ -3,7 +3,9 @@
 *.swp
 .DS_Store
 /tmp
-
+*.pdf
+*.txt
+*.typ
 # Checkpoints y datasets locales
 *.ckpt
 *.safetensors
