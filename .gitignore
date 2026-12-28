@@ -1,0 +1,14 @@
+/target
+**/*.rs.bk
+*.swp
+.DS_Store
+/tmp
+
+# Checkpoints y datasets locales
+*.ckpt
+*.safetensors
+*.bin
+tinystories_*.txt
+historia_griega.txt
+models/
+

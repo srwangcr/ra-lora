@@ -1,0 +1,47 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/engine",
+    "crates/rag",
+    "crates/cli",
+    "crates/app",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "Apache-2.0"
+
+[workspace.dependencies]
+# --- GPU: solo Vulkan + WGSL (sin CUDA / ROCm / DirectML / Metal / GL / DX12) ---
+wgpu = { version = "31.0.1", default-features = false, features = ["vulkan", "wgsl", "std"] }
+pollster = "1.0.3"
+bytemuck = { version = "1.25.2", features = ["derive"] }
+
+# --- utilidades ---
+thiserror = "2.0.26"
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
+
+# --- API local ---
+axum = "0.8.9"
+tokio = { version = "1.55.1", features = ["rt-multi-thread", "macros", "net", "signal", "sync"] }
+tower = { version = "0.5", features = ["util"] }
+
+# --- crates internos ---
+ra-lora-engine = { path = "crates/engine" }
+ra-lora-rag = { path = "crates/rag" }
+ra-lora-app = { path = "crates/app" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+
+[profile.bench]
+inherits = "release"

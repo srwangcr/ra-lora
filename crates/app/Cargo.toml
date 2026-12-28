@@ -1,0 +1,28 @@
+[package]
+name = "ra-lora-app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "API local mínima (axum) desacoplada del motor: estado de VRAM, métricas de pérdida y gestión de documentos RAG"
+
+[lib]
+name = "ra_lora_app"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ra-lora-app"
+path = "src/main.rs"
+
+[dependencies]
+ra-lora-rag.workspace = true
+axum.workspace = true
+tokio.workspace = true
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+tower.workspace = true

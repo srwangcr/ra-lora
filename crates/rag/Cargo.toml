@@ -1,0 +1,11 @@
+[package]
+name = "ra-lora-rag"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Memoria externa en CPU: tokenizador minimalista, chunking determinista e índice híbrido BM25 + coseno"
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
